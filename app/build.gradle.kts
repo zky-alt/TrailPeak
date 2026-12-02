@@ -11,8 +11,12 @@ android {
         applicationId = "com.trailpeak.hikemap"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
+    }
+
+    buildFeatures {
+        aidl = true
     }
 
     buildTypes {
@@ -43,4 +47,5 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.0")
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    implementation("org.osmdroid:osmdroid-mapsforge:6.1.20")
 }

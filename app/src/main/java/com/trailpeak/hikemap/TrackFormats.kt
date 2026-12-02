@@ -28,6 +28,7 @@ object TrackFormats {
             lower.endsWith(".kml") -> importKml(inputStream, fileName)
             lower.endsWith(".geojson") || lower.endsWith(".json") -> importGeoJson(inputStream, fileName)
             lower.endsWith(".tcx") -> importTcx(inputStream, fileName)
+            lower.endsWith(".fit") -> FitParser.parse(inputStream, fileName)
             else -> importGpx(inputStream, fileName)
         }
     }

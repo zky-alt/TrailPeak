@@ -1,4 +1,4 @@
-name: Build TrailPeak v2.0 Android APK
+name: Build TrailPeak v3.0 Pro APK
 
 on:
   push:
@@ -31,11 +31,11 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p release_out
-          cp app/build/outputs/apk/debug/app-debug.apk release_out/TrailPeak-v2.0-iOS-Glass.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release_out/TrailPeak-v3.0-Pro-iOS-Glass.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TrailPeak-v2.0-APK
-          path: release_out/TrailPeak-v2.0-iOS-Glass.apk
+          name: TrailPeak-v3.0-Pro-APK
+          path: release_out/TrailPeak-v3.0-Pro-iOS-Glass.apk
           retention-days: 30
