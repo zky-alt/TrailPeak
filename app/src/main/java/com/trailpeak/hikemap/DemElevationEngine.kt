@@ -8,7 +8,6 @@ import kotlin.math.atan
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.hypot
-import kotlin.math.toDegrees
 
 /**
  * 本地 SRTM .hgt (1弧秒 3601x3601 / 3弧秒 1201x1201) 离线高程与坡度引擎。
@@ -78,7 +77,7 @@ object DemElevationEngine {
         val dx = 2.0 * d * 111320.0 * cos(Math.toRadians(lat)).coerceAtLeast(0.1)
         val dzdy = (hN - hS) / dy
         val dzdx = (hE - hW) / dx
-        return toDegrees(atan(hypot(dzdx, dzdy)))
+        return Math.toDegrees(atan(hypot(dzdx, dzdy)))
     }
 
     fun enrichTrackWithDem(context: Context, points: List<TrackPoint>): List<TrackPoint> {
