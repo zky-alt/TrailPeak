@@ -2,47 +2,39 @@ package com.trailpeak.hikemap
 
 import java.util.concurrent.CopyOnWriteArrayList
 
-/**
- * 内存级实时轨迹状态仓库，供前台 Activity 与后台定位 Service 共享。
- */
 object TrackRepository {
     enum class State { IDLE, RECORDING, PAUSED }
 
-    @Volatile
-    var state: State = State.IDLE
-
+    @Volatile var state: State = State.IDLE
     val recordedPoints = CopyOnWriteArrayList<TrackPoint>()
 
-    @Volatile
-    var startTimeMs: Long = 0L
+    @Volatile var startTimeMs: Long = 0L
+    @Volatile var accumulatedElapsedMs: Long = 0L
+    @Volatile var lastResumeTimeMs: Long = 0L
 
-    @Volatile
-    var accumulatedElapsedMs: Long = 0L
+    @Volatile var latestLat: Double? = null
+    @Volatile var latestLon: Double? = null
+    @Volatile var latestGpsAltitude: Double? = null
+    @Volatile var latestBaroAltitude: Double? = null
+    @Volatile var latestAccuracy: Float? = null
+    @Volatile var latestSpeedKmh: Double = 0.0
+    @Volatile var usingBarometer: Boolean = false
 
-    @Volatile
-    var lastResumeTimeMs: Long = 0L
+    @Volatile var activeNavTrack: SavedTrack? = null
+    @Volatile var selectedDisplayTrack: SavedTrack? = null
 
-    @Volatile
-    var latestAltitude: Double? = null
-
-    @Volatile
-    var latestAccuracy: Float? = null
-
-    @Volatile
-    var latestSpeedKmh: Double = 0.0
-
-    @Volatile
-    var latestLat: Double? = null
-
-    @Volatile
-    var latestLon: Double? = null
-
-    fun currentElapsedMs(): Long {
-        return when (state) {
-            State.IDLE -> 0L
-            State.PAUSED -> accumulatedElapsedMs
-            State.RECORDING -> accumulatedElapsedMs + (System.currentTimeMillis() - lastResumeTimeMs)
+    fun bestAltitude(): Double? {
+        return if (usingBarometer && latestBaroAltitude != null) {
+            latestBaroAltitude
+        } else {
+            latestGpsAltitude
         }
+    }
+
+    fun currentElapsedMs(): Long = when (state) {
+        State.IDLE -> 0L
+        State.PAUSED -> accumulatedElapsedMs
+        State.RECORDING -> accumulatedElapsedMs + (System.currentTimeMillis() - lastResumeTimeMs)
     }
 
     fun startNew() {
@@ -67,12 +59,13 @@ object TrackRepository {
         }
     }
 
-    fun stopAndReset(): List<TrackPoint> {
-        val snapshot = recordedPoints.toList()
+    fun stopAndSnapshot(): Pair<List<TrackPoint>, Long> {
+        val elapsed = currentElapsedMs()
+        val pts = recordedPoints.toList()
         recordedPoints.clear()
         accumulatedElapsedMs = 0L
         startTimeMs = 0L
         state = State.IDLE
-        return snapshot
+        return Pair(pts, elapsed)
     }
 }

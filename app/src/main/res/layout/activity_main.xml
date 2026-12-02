@@ -14,17 +14,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Top Hiking Telemetry HUD -->
+    <!-- Top Liquid Glass Telemetry Pill -->
     <LinearLayout
         android:id="@+id/hudPanel"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginTop="12dp"
-        android:background="@drawable/bg_hud_panel"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginTop="36dp"
+        android:background="@drawable/bg_ios_glass_card"
+        android:elevation="8dp"
         android:orientation="vertical"
-        android:padding="10dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -46,14 +50,15 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="-- m"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textColor="@color/ios_label_primary"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
                 <TextView
+                    android:id="@+id/tvAltSource"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="实时海拔"
-                    android:textColor="@color/text_secondary"
+                    android:text="海拔"
+                    android:textColor="@color/ios_label_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -68,14 +73,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0.00 km"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textColor="@color/ios_label_primary"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="徒步里程"
-                    android:textColor="@color/text_secondary"
+                    android:text="里程"
+                    android:textColor="@color/ios_label_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -90,14 +95,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="+0 m"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textColor="@color/ios_green"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="累计爬升"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="@color/ios_label_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -112,138 +117,219 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="00:00:00"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15sp"
+                    android:textColor="@color/ios_label_primary"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="记录用时"
-                    android:textColor="@color/text_secondary"
+                    android:text="净用时"
+                    android:textColor="@color/ios_label_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
         </LinearLayout>
 
         <TextView
-            android:id="@+id/tvStatusLine"
+            android:id="@+id/tvNavBanner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text="图源：Esri 卫星影像 (WGS-84) | 等待 GPS 定位..."
-            android:textColor="@color/text_secondary"
-            android:textSize="11sp" />
+            android:background="@drawable/bg_ios_glass_pill"
+            android:gravity="center"
+            android:padding="5dp"
+            android:textColor="@color/ios_blue"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Right-side Floating Action Stack -->
+    <!-- Floating Coordinate Glass Chip -->
+    <TextView
+        android:id="@+id/tvCoordChip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_ios_glass_pill"
+        android:elevation="6dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:text="WGS-84 · 等待定位"
+        android:textColor="@color/ios_label_primary"
+        android:textSize="11sp"
+        app:layout_constraintTop_toBottomOf="@id/hudPanel"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Right-side Apple Maps-style Liquid Glass Action Stack -->
     <LinearLayout
         android:id="@+id/rightControls"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="12dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginTop="12dp"
         android:orientation="vertical"
         app:layout_constraintTop_toBottomOf="@id/hudPanel"
         app:layout_constraintEnd_toEndOf="parent">
 
         <ImageButton
             android:id="@+id/btnLayers"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/bg_round_btn"
-            android:contentDescription="切换图层"
-            android:padding="11dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_ios_circle_btn"
+            android:contentDescription="底图与叠加图层"
+            android:elevation="6dp"
+            android:padding="10dp"
             android:src="@drawable/ic_layers" />
 
         <ImageButton
             android:id="@+id/btnMyLocation"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/bg_round_btn"
-            android:contentDescription="回到当前位置"
-            android:padding="11dp"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_ios_circle_btn"
+            android:contentDescription="定位与跟随"
+            android:elevation="6dp"
+            android:padding="10dp"
             android:src="@drawable/ic_my_location" />
 
         <ImageButton
-            android:id="@+id/btnWaypoint"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/bg_round_btn"
-            android:contentDescription="标记航点"
-            android:padding="11dp"
-            android:src="@drawable/ic_waypoint" />
+            android:id="@+id/btnMeasure"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_ios_circle_btn"
+            android:contentDescription="测距与路线规划"
+            android:elevation="6dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_ruler" />
 
         <ImageButton
-            android:id="@+id/btnImportGpx"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/bg_round_btn"
-            android:contentDescription="导入GPX轨迹"
-            android:padding="11dp"
-            android:src="@drawable/ic_gpx_import" />
+            android:id="@+id/btnPhoto"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_ios_circle_btn"
+            android:contentDescription="拍照或相册打点"
+            android:elevation="6dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_photo_pin" />
 
         <ImageButton
-            android:id="@+id/btnOfflineDownload"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/bg_round_btn"
-            android:contentDescription="下载离线区域"
-            android:padding="11dp"
-            android:src="@drawable/ic_offline_download" />
+            android:id="@+id/btnImport"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_ios_circle_btn"
+            android:contentDescription="导入轨迹或MBTiles"
+            android:elevation="6dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_import" />
 
         <ImageButton
-            android:id="@+id/btnSettings"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:background="@drawable/bg_round_btn"
-            android:contentDescription="图源与设置"
-            android:padding="11dp"
-            android:src="@drawable/ic_settings" />
+            android:id="@+id/btnOffline"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_ios_circle_btn"
+            android:contentDescription="离线地图缓存"
+            android:elevation="6dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_offline" />
+
+        <ImageButton
+            android:id="@+id/btnSos"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_ios_circle_btn"
+            android:contentDescription="紧急求助短信"
+            android:elevation="6dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_sos" />
     </LinearLayout>
 
-    <!-- Bottom Track Recording Bar -->
+    <!-- Bottom iOS Liquid Glass Floating Dock -->
     <LinearLayout
-        android:id="@+id/bottomBar"
+        android:id="@+id/bottomDock"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="14dp"
-        android:background="@drawable/bg_hud_panel"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:padding="8dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_ios_glass_card"
+        android:elevation="10dp"
+        android:orientation="vertical"
+        android:padding="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnStartPause"
-            android:layout_width="0dp"
-            android:layout_height="46dp"
-            android:layout_weight="1"
-            android:text="开始记录轨迹"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/trail_primary"
-            app:cornerRadius="10dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnStopExport"
-            android:layout_width="wrap_content"
-            android:layout_height="46dp"
-            android:layout_marginStart="8dp"
-            android:text="结束导出"
-            android:textColor="@color/text_primary"
-            android:textSize="14sp"
-            android:visibility="gone"
-            app:backgroundTint="@color/record_red"
-            app:cornerRadius="10dp" />
+            <ImageButton
+                android:id="@+id/btnTracks"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_ios_circle_btn"
+                android:contentDescription="轨迹库"
+                android:padding="10dp"
+                android:src="@drawable/ic_tracks" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecordMain"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="开始记录"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/ios_green"
+                app:cornerRadius="23dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPause"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_marginStart="6dp"
+                android:minWidth="64dp"
+                android:text="暂停"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:visibility="gone"
+                app:backgroundTint="@color/ios_orange"
+                app:cornerRadius="23dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFinish"
+                android:layout_width="wrap_content"
+                android:layout_height="46dp"
+                android:layout_marginStart="6dp"
+                android:minWidth="64dp"
+                android:text="结束"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:visibility="gone"
+                app:backgroundTint="@color/ios_red"
+                app:cornerRadius="23dp" />
+
+            <ImageButton
+                android:id="@+id/btnSettings"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_ios_circle_btn"
+                android:contentDescription="设置"
+                android:padding="10dp"
+                android:src="@drawable/ic_settings" />
+        </LinearLayout>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

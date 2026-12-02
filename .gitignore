@@ -6,6 +6,4 @@
 /build
 /app/build
 /captures
-.externalNativeBuild
-.cxx
 release_out/
